@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Online Voting System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <a href="#" class="brand"><span>🗳️</span> Online Voting System</a>
+    <nav>
+        <span class="user-info">Admin Panel</span>
+        <a href="results.html">Results</a>
+        <a href="#" onclick="logout()" style="color:#f1948a;">Logout</a>
+    </nav>
+</div>
+
+<!-- Hero -->
+<div class="hero" style="padding:36px 24px 28px;">
+    <div class="badge">🛡️ Admin Panel</div>
+    <h1 style="font-size:1.8rem; margin-bottom:6px;">Election Control Center</h1>
+    <p>Manage elections, voters, candidates, and view audit logs.</p>
+</div>
+
+<div class="container">
+
+    <div id="mainAlert" style="display:none;"></div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-card" style="border-top-color:#1e8449;">
+            <div class="value" id="stat_voters">8</div>
+            <div class="label">Registered Voters</div>
+        </div>
+        <div class="stat-card" style="border-top-color:#2e86c1;">
+            <div class="value" id="stat_voted">5</div>
+            <div class="label">Votes Cast</div>
+        </div>
+        <div class="stat-card" style="border-top-color:#d68910;">
+            <div class="value" id="stat_candidates">9</div>
+            <div class="label">Candidates</div>
+        </div>
+        <div class="stat-card" style="border-top-color:#c0392b;">
+            <div class="value" id="stat_elections">2</div>
+            <div class="label">Elections</div>
+        </div>
+        <div class="stat-card" style="border-top-color:#8e44ad;">
+            <div class="value" id="stat_turnout">62.5%</div>
+            <div class="label">Voter Turnout</div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="showTab('elections')">Elections</button>
+        <button class="btn btn-sm" style="background:#e5e7e9; color:#333;" onclick="showTab('voters')">Voters</button>
+        <button class="btn btn-sm" style="background:#e5e7e9; color:#333;" onclick="showTab('candidates')">Candidates</button>
+        <button class="btn btn-sm" style="background:#e5e7e9; color:#333;" onclick="showTab('audit')">Audit Log</button>
+    </div>
+
+    <!-- Elections Tab -->
+    <div id="tab_elections" class="card">
+        <h2>🗳️ Elections</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Type</th><th>Start</th><th>End</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>General Election 2025</td>
+                        <td>General</td>
+                        <td>2025-11-20 06:00</td>
+                        <td>2025-11-20 18:00</td>
+                        <td><span style="color:green; font-weight:600;">● Active</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="changeStatus(1,'Closed')">Close</button>
+                            <button class="btn btn-sm btn-accent" onclick="generateResults(1)" style="margin-left:4px;">Results</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Local Body Election 2025</td>
+                        <td>Local</td>
+                        <td>2025-12-15 06:00</td>
+                        <td>2025-12-15 18:00</td>
+                        <td><span style="color:#d68910; font-weight:600;">● Upcoming</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-success" onclick="changeStatus(2,'Active')">Activate</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Voters Tab -->
+    <div id="tab_voters" class="card" style="display:none;">
+        <h2>👥 Registered Voters</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Email</th><th>Constituency</th><th>Eligible</th><th>Has Voted</th><th>Action</th></tr>
+                </thead>
+                <tbody id="voterTable">
+                    <!-- Populated by admin.js -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<!-- Candidates Tab -->
+<div id="tab_candidates" class="card" style="display:none;">
+    <h2>🏛️ Candidates</h2>
+
+    <!-- Add Candidate Form -->
+    <div style="background:#f4f6f9; border-radius:8px; padding:20px; margin-bottom:20px;">
+        <h3 style="font-size:1rem; font-weight:600; color:var(--primary); margin-bottom:14px;">
+            ➕ Add New Candidate
+        </h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="c_name" placeholder="Candidate full name">
+            </div>
+            <div class="form-group">
+                <label>Party</label>
+                <select id="c_party">
+                    <option value="0">-- Independent --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Constituency *</label>
+                <select id="c_constituency">
+                    <option value="0">-- Select Constituency --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Election *</label>
+                <select id="c_election">
+                    <option value="0">-- Select Election --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Symbol</label>
+                <input type="text" id="c_symbol" placeholder="e.g. Sun, Tree, Cow">
+            </div>
+            <div class="form-group">
+                <label>Bio</label>
+                <input type="text" id="c_bio" placeholder="Short description">
+            </div>
+        </div>
+        <button class="btn btn-success" onclick="addCandidate()">
+            ✔ Add Candidate
+        </button>
+    </div>
+
+    <!-- Candidates Table -->
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Party</th>
+                    <th>Constituency</th>
+                    <th>Election</th>
+                    <th>Symbol</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="candidateTable"></tbody>
+        </table>
+    </div>
+</div>
+
+    <!-- Audit Log Tab -->
+    <div id="tab_audit" class="card" style="display:none;">
+        <h2>📋 Audit Log</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Log ID</th><th>User Type</th><th>User</th><th>Action</th><th>Detail</th><th>Time</th></tr>
+                </thead>
+                <tbody id="auditTable">
+                    <!-- Populated by admin.js -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Online Voting System &mdash; DBMS Project &nbsp;|&nbsp; NCE080BCT003, 005, 011, 021, 024</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

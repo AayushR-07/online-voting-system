@@ -1,0 +1,401 @@
+/* ============================================================
+   style.css — Online Voting System
+   Project: DBMS Group Project, NCE080BCT
+   ============================================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@700&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+    --primary:      #1a5276;
+    --primary-dark: #154360;
+    --accent:       #2e86c1;
+    --accent-light: #aed6f1;
+    --success:      #1e8449;
+    --danger:       #c0392b;
+    --warning:      #d68910;
+    --bg:           #f0f3f8;
+    --card:         #ffffff;
+    --text:         #1c2833;
+    --muted:        #7f8c8d;
+    --border:       #d5dbdb;
+    --shadow:       0 2px 12px rgba(0,0,0,0.10);
+    --radius:       10px;
+    --font:         'Poppins', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a { text-decoration: none; color: var(--accent); }
+a:hover { text-decoration: underline; }
+
+/* ── Navbar ── */
+.navbar {
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    height: 60px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.navbar .brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+}
+.navbar .brand span { font-size: 1.4rem; }
+.navbar nav a {
+    color: #cce4f7;
+    margin-left: 24px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.navbar nav a:hover { color: #fff; }
+.navbar .user-info {
+    font-size: 0.85rem;
+    color: #aed6f1;
+}
+
+/* ── Hero / Banner ── */
+.hero {
+    background: linear-gradient(135deg, #1a5276 0%, #2e86c1 60%, #85c1e9 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 24px 48px;
+}
+.hero h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+.hero p {
+    font-size: 1.05rem;
+    opacity: 0.88;
+    margin-bottom: 28px;
+}
+.hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+}
+
+/* ── Main Container ── */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+/* ── Cards ── */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    margin-bottom: 24px;
+}
+.card h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-light);
+}
+
+/* ── Forms ── */
+.form-group {
+    margin-bottom: 16px;
+}
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46,134,193,0.15);
+}
+
+/* ── Buttons ── */
+.btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 7px;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+.btn-primary:hover { background: var(--primary-dark); box-shadow: 0 3px 10px rgba(26,82,118,0.3); }
+.btn-accent {
+    background: var(--accent);
+    color: #fff;
+}
+.btn-accent:hover { background: #2471a3; }
+.btn-success {
+    background: var(--success);
+    color: #fff;
+}
+.btn-success:hover { background: #196f3d; }
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+.btn-sm { padding: 6px 14px; font-size: 0.82rem; }
+.btn-block { width: 100%; display: block; text-align: center; }
+
+/* ── Alerts ── */
+.alert {
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+.alert-success { background: #d5f5e3; color: #1e8449; border-left: 4px solid #1e8449; }
+.alert-danger  { background: #fadbd8; color: #c0392b; border-left: 4px solid #c0392b; }
+.alert-info    { background: #d6eaf8; color: #1a5276; border-left: 4px solid #2e86c1; }
+.alert-warning { background: #fdebd0; color: #d68910; border-left: 4px solid #d68910; }
+
+/* ── Tables ── */
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+thead { background: var(--primary); color: #fff; }
+thead th { padding: 12px 14px; text-align: left; font-weight: 600; }
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:nth-child(even) { background: #f4f6f9; }
+tbody tr:hover { background: #eaf2fb; }
+tbody td { padding: 10px 14px; color: var(--text); }
+
+/* ── Candidate Cards ── */
+.candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+.candidate-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+}
+.candidate-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 18px rgba(46,134,193,0.15);
+}
+.candidate-card.selected {
+    border-color: var(--success);
+    background: #eafaf1;
+    box-shadow: 0 4px 18px rgba(30,132,73,0.2);
+}
+.candidate-card .avatar {
+    width: 68px;
+    height: 68px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    color: #fff;
+    margin: 0 auto 12px;
+}
+.candidate-card .name { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+.candidate-card .party { font-size: 0.82rem; color: var(--muted); }
+.candidate-card .symbol-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--primary);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-top: 6px;
+}
+.candidate-card .selected-tick {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 1.3rem;
+    color: var(--success);
+    display: none;
+}
+.candidate-card.selected .selected-tick { display: block; }
+
+/* ── Stats Row ── */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.stat-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-top: 4px solid var(--accent);
+}
+.stat-card .value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+.stat-card .label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ── Progress Bar (for results) ── */
+.progress-bar-wrap { margin: 6px 0 12px; }
+.progress-bar-bg {
+    background: #e8eef4;
+    border-radius: 20px;
+    height: 10px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.6s ease;
+}
+
+/* ── Login Page ── */
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #154360, #1a5276 50%, #2e86c1);
+    padding: 20px;
+}
+.login-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+}
+.login-box .logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.login-box .logo .icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 8px;
+}
+.login-box .logo h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 2px;
+}
+.login-box .logo p {
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+.tab-switch {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin-bottom: 24px;
+}
+.tab-switch button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    background: #fff;
+    font-family: var(--font);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--muted);
+    transition: background 0.2s, color 0.2s;
+}
+.tab-switch button.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ── Footer ── */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 1.6rem; }
+    .navbar { padding: 0 16px; }
+    .container { padding: 20px 14px; }
+    .card { padding: 18px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+}

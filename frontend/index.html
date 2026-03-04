@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System — Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-wrap">
+    <div class="login-box">
+
+        <!-- Logo -->
+        <div class="logo">
+            <span class="icon">🗳️</span>
+            <h1>Online Voting System</h1>
+            <p>Secure · Transparent · Democratic</p>
+        </div>
+
+        <!-- Alert box -->
+        <div id="alertBox" style="display:none;"></div>
+
+        <!-- Tab Switch: Voter / Admin -->
+        <div class="tab-switch">
+            <button class="active" onclick="switchTab('voter')">Voter Login</button>
+            <button onclick="switchTab('admin')">Admin Login</button>
+        </div>
+
+        <!-- Voter Login Form -->
+        <div id="voterForm">
+            <div class="form-group">
+                <label for="voterEmail">Email Address</label>
+                <input type="email" id="voterEmail" placeholder="your@email.com" value="voter1@example.com">
+            </div>
+            <div class="form-group">
+                <label for="voterPass">Password</label>
+                <input type="password" id="voterPass" placeholder="••••••••" value="password123">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="voterLogin()">
+                Login as Voter
+            </button>
+            <p style="text-align:center; margin-top:14px; font-size:0.85rem; color:#7f8c8d;">
+                Not registered? <a href="register.html">Register here</a>
+            </p>
+        </div>
+
+        <!-- Admin Login Form -->
+        <div id="adminForm" style="display:none;">
+            <div class="form-group">
+                <label for="adminEmail">Admin Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@example.com" value="admin@election.gov.np">
+            </div>
+            <div class="form-group">
+                <label for="adminPass">Password</label>
+                <input type="password" id="adminPass" placeholder="••••••••" value="admin123">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="adminLogin()">
+                Login as Admin
+            </button>
+        </div>
+
+        <!-- Demo hint -->
+        <div style="margin-top:20px; padding:12px; background:#f0f3f8; border-radius:8px; font-size:0.8rem; color:#555;">
+            <strong>Demo Credentials:</strong><br>
+            Voter: voter1@example.com / password123<br>
+            Admin: admin@election.gov.np / admin123
+        </div>
+
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>
